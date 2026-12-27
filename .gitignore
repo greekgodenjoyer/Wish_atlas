@@ -1,0 +1,13 @@
+WishAtlasExport.exe
+*.exe
+_build/
+_build-spec/
+build/
+dist/
+__pycache__/
+.venv/
+*.log
+*.jsonl
+history.json
+current.json
+.env*

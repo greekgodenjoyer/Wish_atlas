@@ -1,0 +1,17 @@
+# Third-party runtime and build notices
+
+The exact unsigned 3.0.0 RC Windows x64 binary was examined as a PyInstaller CArchive without running it. Its bundled Python bytecode root modules are from the CPython standard library; the binary archive contains Python 3.12 DLLs, Tcl/Tk 8.6 DLLs and data, `libcrypto-3.dll`, libffi, zlib, CPython bzip2/lzma/decimal extensions and Microsoft runtime/API-set DLLs. The packaged Tk notice matches the installed file included here. The build additionally uses PyInstaller's bootloader and run-time hooks (see its supplied GPL license, bootloader exception and Apache hook terms). Build tool dependency notices are retained as well, without asserting they are all shipped in the EXE.
+
+## Provenance
+- `CPython-3.12.10-LICENSE.txt`: copied from the exact installed CPython tree, includes Python and Microsoft Distributable Code, bzip2, libffi and other Python-bundled notices.
+- `Tk-8.6.15-license.terms.txt`: exact installed Tk notice, present in packaged `_tk_data/license.terms`.
+- `Tcl-8.6.15-license.terms.txt`: CPython's pinned upstream Tcl source notice. https://raw.githubusercontent.com/python/cpython-source-deps/tcl-core-8.6.15.0/license.terms
+- `OpenSSL-3.0.16-LICENSE.txt`: release-specific license (Apache-2.0); OpenSSL Project Authors. https://raw.githubusercontent.com/openssl/openssl/openssl-3.0.16/LICENSE.txt
+- `zlib-1.3.1-LICENSE.txt`: exact CPython dependency release notice. https://raw.githubusercontent.com/python/cpython-source-deps/zlib-1.3.1/LICENSE
+- `XZ-5.2.5-COPYING.txt`: source dependency notice for the liblzma library (not the xz CLI). https://raw.githubusercontent.com/python/cpython-source-deps/xz-5.2.5/COPYING
+- `libmpdec-2.5.1-license-header.txt`: complete notice header from libmpdec as vendored by CPython 3.12.10. https://raw.githubusercontent.com/python/cpython/v3.12.10/Modules/_decimal/libmpdec/mpdecimal.h
+- PyInstaller, hooks-contrib, altgraph, pefile, pywin32-ctypes, packaging and setuptools: exact installed build-distribution notice files at the versions in requirements-build.txt; only separately applicable runtime pieces are embedded. Each notice is reproduced from that distribution.
+- CPython's Windows build dependency pins: https://raw.githubusercontent.com/python/cpython/v3.12.10/PCbuild/get_externals.bat
+- All notices apply under their original terms. No claim is made that this document confers extra rights or grants a license for the Atlas helper application itself.
+
+The original vendor terms in the notice files take precedence over this summary. No private paths or data are included. A complete companion archive includes the original texts, this summary and a SHA-256 inventory.

@@ -1,0 +1,16 @@
+6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46  notices/altgraph-0.17.5-LICENSE
+e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419  notices/CPython-3.12.10-LICENSE.txt
+e5217e08225fee5ea0c5b9dbbd0907a4f6bed878c806d1ded65482489f3865ad  notices/libmpdec-2.5.1-license-header.txt
+7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a  notices/OpenSSL-3.0.16-LICENSE.txt
+cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48  notices/packaging-26.3-LICENSE
+0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594  notices/packaging-26.3-LICENSE.APACHE
+b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5  notices/packaging-26.3-LICENSE.BSD
+b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3  notices/pefile-2024.8.26-LICENSE
+0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64  notices/PyInstaller-6.22.3-COPYING.txt
+91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0  notices/pyinstaller-hooks-contrib-2026.11-LICENSE
+dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9  notices/pywin32-ctypes-0.2.3-LICENSE.txt
+86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741  notices/setuptools-84.2.1-LICENSE
+c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16  notices/Tcl-8.6.15-license.terms.txt
+0d1e4405f6273f091732764ed89b57066be63ce64869be6c71ea337dc4f2f9b5  notices/Tk-8.6.15-license.terms.txt
+bcb02973ef6e87ea73d331b3a80df7748407f17efdb784b61b47e0e610d3bb5c  notices/XZ-5.2.5-COPYING.txt
+845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243  notices/zlib-1.3.1-LICENSE.txt

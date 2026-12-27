@@ -1,0 +1,35 @@
+{
+  "format": "wish-atlas-helper-manifest-v1",
+  "version": "3.0.0",
+  "filename": "WishAtlasExport.exe",
+  "platform": "Windows x64",
+  "size_bytes": 11576345,
+  "sha256": "289bb54f0989ed13f46b002e0f77960f75e08b53d60827ccb297c149c3ad03ca",
+  "self_test": "PASS",
+  "source_tests": 50,
+  "packaged_synthetic_checks": 20,
+  "offline": true,
+  "unsigned": true,
+  "previous_bridge": "Explicit existing trusted app launch; separate consent before probing exact local result path. CLI previous-file requires consent-previous-export. No auto-discovery.",
+  "direct_game_acquisition": "unavailable-unverified",
+  "scope": "Explicitly chosen local JSON conversion, offline demonstration, and optional existing trusted local WishAtlas app bridge. The old app is launched only with separate consent and runs independently. Its exact result is probed/read only after another explicit consent. No credential retrieval, log discovery or game-provider requests by this helper. Direct game acquisition is unavailable/unverified. No install.",
+  "inputs": [
+    "Atlas wishes/banners",
+    "UIGF enriched list",
+    "UIGF v4 hk4e enriched profiles",
+    "wish-atlas-export-v1"
+  ],
+  "schema": "wish-atlas-export-v1",
+  "demo_uid": "999999999999999999",
+  "synthetic_scenarios": [
+    "success",
+    "empty",
+    "repeat",
+    "uid-mismatch",
+    "expired",
+    "unavailable",
+    "cancelled"
+  ],
+  "demo_marker": true,
+  "ui_test": "Tk runtime bundled, GUI not visibly launched on user desktop; external app launch mocked; no game account read or contacted."
+}
