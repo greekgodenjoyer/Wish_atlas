@@ -95,8 +95,7 @@ Wish Atlas Export · локальная проверка и нормализац
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
-.venv\Scripts\activate.bat
-build.cmd
+cmd.exe /d /c ".venv\Scripts\activate.bat && build.cmd"
 ```
 
 `build.cmd` последовательно выполняет три набора синтетических unit-тестов, сборку и тесты полученного EXE. Дополнительный `python -B check_hidden_gui.py` проверяет GUI с тестовыми данными без реального профиля и внешнего приложения.
