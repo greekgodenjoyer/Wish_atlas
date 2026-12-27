@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="240" viewBox="0 0 820 240" role="img" aria-label="Wish Atlas Export">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#131c30"/><stop offset=".55" stop-color="#142840"/><stop offset="1" stop-color="#251f36"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f7e0ae"/><stop offset="1" stop-color="#c29b5c"/></linearGradient>
+ <pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M35 0H0V35" stroke="#a8c7db" opacity=".09" fill="none"/></pattern>
+</defs>
+<rect width="820" height="240" rx="16" fill="url(#bg)"/>
+<rect x="1" y="1" width="818" height="238" rx="15" fill="url(#grid)" stroke="#bf9e6d" stroke-opacity=".5"/>
+<g transform="translate(130 118)" fill="none">
+ <circle r="65" stroke="#d9b778" stroke-width="1.2" opacity=".5"/><circle r="56" stroke="#d9b778" stroke-width="1.4"/>
+ <path d="M0-52 37 31 0 12-37 31Z" stroke="url(#gold)" stroke-width="3"/>
+ <path d="M-48 0 0-37 48 0 0 37Z" stroke="#99bad2" stroke-width="1" opacity=".66"/>
+ <path d="M0-76v10M0 66v10M-76 0h10M66 0h10" stroke="url(#gold)" stroke-width="1.4"/>
+ <path d="M0-11 4-4 11 0 4 4 0 11-4 4-11 0-4-4Z" fill="#f5d699"/>
+</g>
+<g fill="#dec294" opacity=".72"><circle cx="692" cy="36" r="2"/><circle cx="736" cy="64" r="3"/><circle cx="782" cy="28" r="2"/><circle cx="758" cy="133" r="2"/><path d="m688 177 4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"/></g>
+<g stroke="#c9a570" stroke-width=".8" opacity=".42"><path d="M692 36 736 64 782 28M736 64 758 133 688 189" fill="none"/></g>
+<text x="225" y="68" font-family="Arial, sans-serif" font-weight="600" font-size="13" letter-spacing="4" fill="#c7d3de">OFFLINE WISH HISTORY UTILITY</text>
+<text x="225" y="124" font-family="Georgia, serif" font-size="46" font-weight="400" fill="#f6e2b8">Wish Atlas Export</text>
+<path d="M225 145h400" stroke="#c3a16e" stroke-opacity=".7"/>
+<text x="225" y="177" font-family="Arial, sans-serif" font-size="16" letter-spacing=".6" fill="#c9d7e4">Windows x64  /  Version 3.0.0 RC</text>
+<text x="225" y="204" font-family="Arial, sans-serif" font-size="12" letter-spacing=".5" fill="#97adbd">Local files · Inspectable source · Audited synthetic tests</text>
+</svg>

@@ -1,27 +1,124 @@
-# Wish Atlas Export 3.0.0 RC — Windows x64
+<p align="center">
+  <img src="docs/banner.svg" alt="Wish Atlas Export — offline wish history helper" width="820">
+</p>
 
-This is the source and audited build recipe for the **separate offline exporter**, not the Wish Atlas website, game or downloader.
+<div align="center">
 
-### What works today
-* Convert a user-selected existing Wish Atlas / UIGF JSON history into a normalized export and save it to a **new** file (or explicitly copy it for the user).
-* Optional bridge for someone who already has a trusted older Atlas program. The user selects their own executable, explicitly confirms launching it, and performs sync in that program. The exporter does **not** bundle or silently start the old program. Reading the local JSON result also takes a separate explicit consent. This route is experimental: the old program's live game connectivity, its safety, and direct HoYoverse history acquisition have **not** been verified in this RC.
-* An offline mock demonstrates pagination/deduplication with clearly marked synthetic wishes. It never produces or mixes real history.
+**Windows x64 · 3.0.0 RC · локальный экспорт JSON**
 
-**No direct live Genshin acquisition has been validated.** If neither an authorized legacy application nor a valid local JSON exists, this release cannot get history from an empty game profile. See [HELPER_FLOW_RU.md](HELPER_FLOW_RU.md) for precise Russian steps and limitations.
+[⬇ Скачать WishAtlasExport.exe](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/WishAtlasExport.exe)
+&nbsp; · &nbsp; [SHA-256](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/SHA256SUMS.txt)
+&nbsp; · &nbsp; [Манифест](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/release-manifest.json)
+&nbsp; · &nbsp; [Лицензии зависимостей](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/THIRD_PARTY_NOTICES.zip)
 
-### Privacy and data flow
-The supplied Python exporter reads only explicit user-selected JSON/results. The experimental bridge launches only the user's chosen executable after consent; its network activity belongs to that independently supplied app, not this exporter. The exporter itself contains no telemetry, embedded game credentials or native direct game API client; no automatic upload or server request. A normalized export contains wish UID, wish IDs, names, dates, rarity and banner identifiers needed for analysis; it can contain personal game history. Keep it private. A website import or cloud sync is a separate deliberate action, governed by that site's privacy controls. Do not use a JSON or executable from an untrusted source, do not paste authentication links/tokens, and never disable Windows protections to run this tool.
+</div>
 
-### Download verification
-Use **GitHub Releases** for the portable binary, never binaries committed into Git history. Match the version, file size and SHA-256 in the published manifest and `SHA256SUMS.txt`. Windows PowerShell: `Get-FileHash -Algorithm SHA256 .\WishAtlasExport.exe`. It is **unsigned**. A digest identifies the expected downloadable bytes, not publisher identity or proof of harmlessness. If Windows warns or blocks it, keep protections enabled; you can inspect and build the source instead. No installer or administrator privileges required.
+## Что это
 
-### Build yourself (Windows x64)
-* Exact build runtime: CPython x64 3.12.10 with Tkinter. Build-only dependencies are in `requirements-build.txt`. In a fresh virtual environment, explicitly install them: `python -m pip install -r requirements-build.txt`. For this source tree, `build.cmd` runs the three synthetic unit suites, then the pinned PyInstaller single-file build and packaged tests. Optional `python -B check_hidden_gui.py` exercises source GUI with fixtures only; no game, real legacy app or user history.
-* Build command: `python -m PyInstaller --noconfirm --onefile --windowed --noupx --name WishAtlasExport --distpath . --workpath _build --specpath _build-spec wish_atlas_export.py`.
-* This is a repeatable build recipe, not a claim of byte-for-byte reproducibility across Windows builds/toolchains. Verify the pinned distributed binary's digest separately; a rebuild may differ even with the same source. The public CI builds a fresh unsigned candidate and publishes only a temporary workflow artifact for comparison, never a release automatically.
-* See `release-manifest.json` for exact original RC hash and tests. Tests are synthetic; no working live-game API is claimed.
+Wish Atlas Export — отдельная утилита для подготовки истории молитв к импорту в Wish Atlas. Исходники, синтетические тесты, рецепт сборки и контрольные суммы доступны для проверки.
 
-### Source availability
-Code and build inputs are supplied so any visitor can inspect what the helper does. No extra redistribution license is asserted in this draft. See THIRD_PARTY_NOTICES.txt and the separate THIRD_PARTY_NOTICES.zip Release attachment for exact bundled/build dependency notices. Python/PyInstaller and bundled components retain their individual upstream license terms; no artwork, website code, game files, user histories, credentials, legacy app or third-party proprietary binary source is included. This is an independent unofficial tool, not affiliated with HoYoverse.
+| Возможность | Статус |
+| --- | --- |
+| Преобразовать выбранный локальный Atlas / UIGF JSON | ✅ Проверено |
+| Сохранить новый нормализованный файл; не перезаписывать исходный | ✅ Проверено |
+| Учебный офлайн-экспорт с отметкой synthetic | ✅ Проверено |
+| Передать управление ранее установленному доверенному Atlas, затем импортировать его локальный результат с отдельным согласием | 🧪 Экспериментально |
+| Самостоятельно получить реальные молитвы из чистого игрового профиля | **Не реализовано / не подтверждено** |
 
-[Русская инструкция по экспорту](HELPER_FLOW_RU.md)
+В этом репозитории **нет** сайта Wish Atlas, игр, старого приложения, пользовательских историй, токенов или данных авторизации.
+
+## Загрузка
+
+| Файл | Размер |
+| --- | ---: |
+| [WishAtlasExport.exe](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/WishAtlasExport.exe) | 11,576,345 байт |
+| [THIRD_PARTY_NOTICES.zip](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/THIRD_PARTY_NOTICES.zip) | 50,931 байт |
+| [release-manifest.json](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/release-manifest.json) | Метаданные RC |
+| [SHA256SUMS.txt](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/SHA256SUMS.txt) | Контрольные суммы |
+
+Файлы находятся в отдельной [фиксированной Git-ветке загрузок](https://github.com/greekgodenjoyer/Wish_atlas/tree/18a66ce895235550fb870b86c4ff72bfddd736d5) (commit `18a66ce89523`). Это **Git-hosted binary download**, а не нативная публикация GitHub Releases. Исходники остаются в `main`.
+
+**SHA-256 EXE**
+
+```text
+289bb54f0989ed13f46b002e0f77960f75e08b53d60827ccb297c149c3ad03ca
+```
+
+Проверка скачанного файла в PowerShell:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\WishAtlasExport.exe
+```
+
+EXE **не подписан цифровым сертификатом**. Хеш подтверждает совпадение байтов с опубликованным артефактом, а не личность разработчика или безвредность программы. Если Windows предупреждает или блокирует файл, оставьте защиту включённой и изучите исходники либо соберите сами.
+
+## Использование
+
+1. Запустите утилиту и выберите собственный существующий JSON-файл истории.
+2. Проверьте предпросмотр и выбранный UID. Сохраните отдельный новый JSON.
+3. Импортируйте результат в Wish Atlas отдельным осознанным действием. Утилита не загружает данные в облако сама.
+4. Если у вас есть собственный ранее проверенный Atlas, можно явно согласиться на запуск этого приложения и отдельно разрешить чтение готового локального результата. Мы не поставляем старое приложение и не проверяли его сетевое взаимодействие.
+
+[Полная инструкция, включая экспериментальный bridge и CLI →](HELPER_FLOW_RU.md)
+
+```powershell
+.\WishAtlasExport.exe --input PATH_TO_YOUR_JSON --output NEW_JSON
+.\WishAtlasExport.exe --simulate success --output NEW_DEMO_JSON
+```
+
+Второй вариант — *только синтетический пример*. Он не читает игровой профиль.
+
+## Приватность и архитектура
+
+```text
+Выбранный вами локальный JSON
+         ↓
+Wish Atlas Export · локальная проверка и нормализация
+         ↓
+Новый JSON, который вы сохраняете сами
+         ↓
+Импорт на сайте — отдельное добровольное действие
+```
+
+В нормализованном файле содержатся UID, идентификаторы записей, имена, время, редкость и баннеры. Это потенциально персональная игровая история; храните её приватно. Запуск старого приложения возможен только при явном выборе и подтверждении; его сеть не контролируется этим экспортером. У этого экспортера нет встроенного прямого игрового API-клиента, сбора токенов, телеметрии или автоматической отправки истории.
+
+## Проверяемая сборка из исходников
+
+| Среда | Версия |
+| --- | --- |
+| CPython x64 + Tkinter | 3.12.10 |
+| PyInstaller | 6.22.3 |
+| Дополнительные build-зависимости | [зафиксированный список](requirements-build.txt) |
+
+В новом клоне под Windows:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.venv\Scripts\activate.bat
+build.cmd
+```
+
+`build.cmd` последовательно выполняет три набора синтетических unit-тестов, сборку и тесты полученного EXE. Дополнительный `python -B check_hidden_gui.py` проверяет GUI с тестовыми данными без реального профиля и внешнего приложения.
+
+**Проверка RC:** 50/50 исходных тестов, 20/20 упакованных синтетических проверок и скрытый source GUI smoke PASS. Сетевое получение реальной истории не проверено. Рецепт сборки повторяем, но побайтовое соответствие произвольной пересборки не гарантируется; хеш опубликованного бинарника зафиксирован отдельно. CI собирает временный кандидат, а не публикует релиз автоматически.
+
+### Структура
+| Файл | Назначение |
+| --- | --- |
+| `wish_atlas_export.py` | Исполняемый исходник, stdlib + Tkinter |
+| `test_*.py` | Синтетические тесты нормализации, первого экспорта и bridge |
+| `check_packaged_exporter.py` | Проверка нового упакованного EXE |
+| `source-sha256.txt` | Хеши проверенных исходных файлов |
+| `notices/` | Точные применимые уведомления правообладателей зависимостей |
+| `release-manifest.json` | Метаданные и ограничения оригинального RC |
+
+## Права и независимость
+
+Исходный код доступен для аудита; дополнительная лицензия на саму утилиту не заявлена. [Уведомления сторонних зависимостей](THIRD_PARTY_NOTICES.txt) и [архив оригинальных текстов](https://raw.githubusercontent.com/greekgodenjoyer/Wish_atlas/18a66ce895235550fb870b86c4ff72bfddd736d5/THIRD_PARTY_NOTICES.zip) действуют на условиях их правообладателей. Проект не является продуктом HoYoverse и не связан с ним.
+
+<details>
+<summary>English summary</summary>
+
+Wish Atlas Export is an unsigned Windows x64 offline helper for explicitly selected local JSON histories. It normalizes and writes a new file, and provides a consent-gated experimental handoff to an independently supplied, previously trusted Atlas application. Direct live game retrieval has not been implemented or verified. The pinned download is hosted on a separate Git branch (not a GitHub Release). Build from the reviewed source using the pinned dependencies and synthetic test recipe. No website, personal history, game credentials, or legacy application is included.
+</details>
