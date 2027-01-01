@@ -1,0 +1,701 @@
+<!doctype html><html lang="ru"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>.atlasConnection{display:none}
+:is(.atlasRecovering,.atlasUnavailable) body{background:#090f22;color:#ffdfa0}
+:is(.atlasRecovering,.atlasUnavailable) body>*:not(.atlasConnection){visibility:hidden!important}
+.atlasUnavailable .atlasConnection{display:flex;position:fixed;inset:0;z-index:5000;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:22px;background:radial-gradient(ellipse at 50% 38%,#253965,#090f22 66%);font:16px/1.5 system-ui}
+.atlasConnection span{font-size:52px;text-shadow:0 0 20px #ffc65dbd}
+.atlasConnection strong{font:600 34px Georgia,serif}
+.atlasConnection p{color:#e2e9ff;max-width:38ch;margin:14px auto 24px}
+.atlasConnection button{padding:12px 20px;border:1px solid #ffe3a8;border-radius:10px;color:#291c0a;background:#ffda94;font:600 15px system-ui;cursor:pointer}
+
+.atlasUnavailable .atlasConnection{background:radial-gradient(ellipse at center,#2337644f,#060c20de),url(/Wish_atlas/media/sky/sky.10388a42c6e0cbf1.webp) center/cover,#0d1931}
+.atlasConnection span{border:1px solid #ffde9ca1;border-radius:50%;width:90px;height:90px;line-height:86px;outline:1px dashed #ffde9c91;outline-offset:6px;margin-bottom:28px;color:#ffe1a6}
+.atlasConnection button:focus-visible{outline:2px solid #fff0c8;outline-offset:5px}
+</style><script>// A transient network failure should not strand the page on its opening state.
+;(()=>{
+ const root=document.documentElement
+ const pending=new Set()
+ const dom=fn=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn,{once:true}):fn()
+ const waiting=new Set()
+ let retryTimer
+ function failed(e){
+  const node=e.target
+  if(!node.matches?.('link[data-critical],script[data-critical]'))return
+  if(node.hasAttribute('data-retry')){
+   root.classList.add('atlasUnavailable')
+   dom(()=>document.querySelector('#atlasRetry')?.focus())
+   return
+  }
+  if(pending.has(node))return
+  pending.add(node)
+  root.classList.add('atlasRecovering')
+  waiting.add(node)
+  if(!retryTimer)retryTimer=setTimeout(()=>dom(()=>{
+   retryTimer=null
+   if(root.classList.contains('atlasUnavailable'))return
+   // Start a single batch when the stylesheet and script fail together.
+   for(const item of waiting)retry(item)
+   waiting.clear()
+  }),650)
+ }
+ function retry(node){
+   const kind=node.tagName==='LINK'?'link':'script'
+   const copy=document.createElement(kind)
+   copy.setAttribute('data-critical','')
+   copy.setAttribute('data-retry','')
+   if(kind==='link'){copy.rel='stylesheet';copy.href=node.href+'?retry=1'}
+   else copy.src=node.src+'?retry=1'
+   copy.onload=()=>{pending.delete(node);if(!pending.size)root.classList.remove('atlasRecovering')}
+   document.head.append(copy)
+ }
+ window.addEventListener('error',failed,true)
+ dom(()=>document.querySelector('#atlasRetry')?.addEventListener('click',()=>location.reload()))
+})()
+
+
+// One-shot local image hint on a user-initiated banner change.
+;(()=>{
+ try{
+  const path=sessionStorage.getItem('atlas.nextCover')
+  sessionStorage.removeItem('atlas.nextCover')
+  if(!path||!sessionStorage.atlasArrival||document.hidden||navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))return
+  if(!/^\/media\/(?:scene|large|icon)\/[a-z0-9_]+\.[a-f0-9]{16}\.webp$/.test(path))return
+  const link=document.createElement('link')
+  link.rel='preload';link.as='image';link.href=path;link.fetchPriority='high'
+  document.head.append(link)
+ }catch{}
+})()
+// Warm only the public illustration for a genuinely new installation.
+// Never read a journal, scope or account in this speculative path.
+;(async()=>{
+ try{
+  if(navigator.connection?.saveData || !indexedDB.databases || document.visibilityState==='hidden')return
+  if(sessionStorage.nextSection || sessionStorage.pool || innerHeight<340)return
+  const dbs=await indexedDB.databases()
+  if(dbs.length || document.getElementById('skyline'))return
+  const link=document.createElement('link')
+  link.rel='preload';link.as='image';link.type='image/webp'
+  link.fetchPriority='low'
+  link.href=devicePixelRatio>1.3||innerWidth>1920?'/Wish_atlas/media/large/furina.2efd986583e3d29b.webp':'/Wish_atlas/media/scene/furina.c64b0c4a521d3c36.webp'
+  const coverReady=new Promise(done=>link.addEventListener('load',done,{once:true}))
+  document.head.append(link)
+  if(navigator.connection?.effectiveType?.includes('2g')||innerHeight<620)return
+  // Preload only demo portraits guaranteed to be visible on the fresh overview.
+  await coverReady
+  if(document.hidden||document.getElementById('skyline'))return
+  const sources={"card": ["/Wish_atlas/media/card/furina.5df4ea5896135072.webp", "/Wish_atlas/media/card/mavuika.170f2743ea5953d7.webp", "/Wish_atlas/media/card/raidenshogun.a7da9b158869d90a.webp", "/Wish_atlas/media/card/jean.acb997f8d972cc16.webp", "/Wish_atlas/media/card/hutao.18970f9e508c4523.webp", "/Wish_atlas/media/card/neuvillette.f7056d462e42fc56.webp", "/Wish_atlas/media/card/nahida.32f267d1dd9629c2.webp", "/Wish_atlas/media/card/mona.cd7b8aab781a7248.webp", "/Wish_atlas/media/card/kaedeharakazuha.1bf90a02bbc53b95.webp"], "portrait": ["/Wish_atlas/media/portrait/furina.8a7a1410cbd89f9a.webp", "/Wish_atlas/media/portrait/mavuika.3b7b2482d7b16cf7.webp", "/Wish_atlas/media/portrait/raidenshogun.ef6c6b70920d0f35.webp", "/Wish_atlas/media/portrait/jean.795c8d4b21a6c6f5.webp", "/Wish_atlas/media/portrait/hutao.3e48d863596fd2ac.webp", "/Wish_atlas/media/portrait/neuvillette.33465898567a056d.webp", "/Wish_atlas/media/portrait/nahida.5674a3a258ecc43f.webp", "/Wish_atlas/media/portrait/mona.33abcebbc20d0eeb.webp", "/Wish_atlas/media/portrait/kaedeharakazuha.d9a85ca42a3827a1.webp"]}
+  const count=innerWidth>=1200?9:innerWidth>=720?4:innerWidth>=370?3:2
+  const mode=devicePixelRatio>1.2||innerWidth>=1730?'portrait':'card'
+  for(const path of sources[mode].slice(0,count)){
+   const face=link.cloneNode(false)
+   face.href=path
+   document.head.append(face)
+  }
+ }catch{} // Blocked storage or an older browser: normal loading remains available.
+})()
+
+</script>
+<link rel="stylesheet" href="/Wish_atlas/static/atlas.b54aa20be7040213.css" data-critical>
+<script defer fetchpriority="high" src="/Wish_atlas/static/atlas.fd70e453b15baca2.js" data-critical></script>
+<link rel="preload" href="/Wish_atlas/static/cormorant-garamond-cyrillic.017fab69b4be8ffc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Wish_atlas/static/cormorant-garamond-latin.d80df8ff5aecd299.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Wish_atlas/static/manrope-cyrillic.447c49583b1b735c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/Wish_atlas/static/manrope-latin.8c2def024c1bf31a.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b1020"><link rel="preload" href="/Wish_atlas/media/sky/sky.10388a42c6e0cbf1.webp" as="image" fetchpriority="auto"><title>Атлас молитв</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffda94' d='M16 0L20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E">
+</head>
+<body><div class="atlasConnection" role="alert"><span aria-hidden="true">✦</span><strong>Атлас не загрузился</strong><p>Проверь подключение к интернету и попробуй ещё раз.</p><button id="atlasRetry" type="button">Обновить страницу</button></div>
+
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="astrolabe" viewBox="0 0 64 64">
+
+<g fill="none" stroke="#ffda94" stroke-width="1.35">
+<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="26" stroke-dasharray="1 4"/>
+<ellipse cx="32" cy="32" rx="34" ry="10" transform="rotate(-33 32 32)"/></g>
+<path fill="#ffda94" d="M32 0 38 25 56 32 38 39 32 64 26 39 8 32 26 25Z"/>
+<path fill="#785033" d="M32 16 37 32 32 48 27 32Z"/>
+<path fill="#fff2ca" d="M32 22 35 32 32 42 29 32Z M12 11 14 16 19 18 14 20 12 25 10 20 5 18 10 16Z M51 40 53 45 58 47 53 49 51 54 49 49 44 47 49 45Z"/>
+</symbol><symbol id="sun" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="28" stroke-dasharray="1 4"/><path d="M12 12L32 21 52 12 43 32 52 52 32 43 12 52 21 32Z"/></g><path fill="currentColor" fill-rule="evenodd" d="M32 0Q36 25 39 25L64 32 39 39Q36 39 32 64Q28 39 25 39L0 32 25 25Q28 25 32 0ZM32 22L37 32 32 42 27 32Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol><symbol id="wish" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12 0L15.5 8.5 24 12 15.5 15.5 12 24 8.5 15.5 0 12 8.5 8.5ZM12 8L9.5 12 12 16 14.5 12Z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></symbol>
+<symbol id="pictureI" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.4"/><path d="m4 17 4-4 3 3 5-6 5 6"/></symbol><symbol id="syncI" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol>
+<symbol id="cardsI" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
+<symbol id="barsI" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20V8" stroke-width="3"/></symbol>
+<symbol id="listI" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+<symbol id="nextI" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="closeI" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="findI" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="clockI" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="infoI" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="targetI" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="arrowI" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<div class="panorama" aria-hidden="true"></div>
+<header><div class="wrap top">
+<div class="brand"><svg class="icon" aria-hidden="true"><use href="#astrolabe"/></svg> <span>Атлас молитв</span></div>
+<nav aria-label="Разделы"><button class="active" id="home">Обзор</button><button id="log">История</button><button id="insights">Статистика</button></nav>
+<button id="motion" class="round"></button><div class="stamp"><svg class="icon" aria-hidden="true"><use href="#clockI"/></svg> <span id="stamp"></span></div>
+<button id="accountOpen" class="account-open" type="button" title="Аккаунт и облачная копия" aria-label="Аккаунт и архив"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></svg><span id="accountCaption">Локально</span><i id="accountIndicator" aria-hidden="true"></i></button><button id="sync" type="button" title="Импортировать свой JSON с историей"><svg class="icon" aria-hidden="true"><use href="#syncI"/></svg> <span>Импорт истории</span></button>
+</div></header>
+<main class="wrap"><div style="padding:9px;color:#fce3a7;text-align:center;font-size:13px">Резервная версия · История хранится отдельно в этом браузере. Облачный вход доступен на <a style="color:inherit" href="https://wish-atlas-preview.pages.dev/">основном сайте</a>.</div><div id="bannerNav" role="group" aria-label="Баннеры"></div>
+<section id="aiSyntheticBanner" class="ai-synthetic-banner" aria-labelledby="aiSyntheticTitle" hidden><div><span class="ai-test-chip">СИНТЕТИКА</span> <strong id="aiSyntheticTitle">Тестовый архив</strong><p>Это вымышленные записи, не данные аккаунта. Личный архив не смешивается с тестовым.</p></div><button type="button" id="aiClearSynthetic">Удалить только тестовый архив</button></section>
+<div id="accountScopeNotice" class="account-scope-notice" hidden><span id="accountScopeText"></span><button type="button" id="accountScopeOpen">Управление архивом</button></div><div id="notice" role="status" hidden></div>
+<div id="status"><div class="atlasOpening" role="status"><span aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#astrolabe"/></svg></span><b>Открываем журнал</b></div></div>
+<div id="content" hidden>
+<section id="analysis" hidden>
+<section id="overviewStats">
+<div class="reportSky" data-distant>
+ <div class="orbitSky" aria-hidden="true"><div></div></div>
+ <div class="reportCopy">
+  <div class="skyLabel"><i></i><span id="reportPool"></span></div>
+  <h2>Статистика молитв</h2>
+  <p id="period"></p>
+  <button id="goStats">Подробнее <svg class="icon"><use href="#nextI"/></svg></button>
+  <button id="exportStats" class="makeCard" hidden>Карточка итогов</button>
+ </div>
+ <div class="reportDial"><strong id="avg"></strong><span>В среднем до 5★</span><small id="sample"></small></div>
+</div>
+<div id="rarityLine" hidden></div><div class="highlights">
+ <button id="early" class="keepsake"><small class="skyLabel"><i></i>Самая ранняя 5★</small></button>
+ <button id="late" class="keepsake"><small class="skyLabel"><i></i>Самая поздняя 5★</small></button>
+</div>
+<div class="outcomes">
+ <div class="odds"><strong id="score"></strong><div><b>Победы 50/50</b><small id="tally"></small></div></div>
+ <div id="duels"></div>
+ <details id="rules"><summary>Как считаем</summary><p>Первую 5★ пропускаем, так как начало серии может быть неизвестно. Среднее и рекорды считаем между соседними 5★.<span> В 50/50 исключаем гарант и предполагаемое сияние. Золотой контур отмечает победу, сиреневый — проигрыш.</span></p></details>
+</div>
+</section>
+<section id="luck" class="panel">
+<div class="line luckTop"><div class="mcTitle"><h2>Удача в молитвах</h2><small id="mcScope"></small></div>
+<div class="switch"><button id="mc-events" aria-pressed="true">Ивентовые 5★</button><button id="mc-all" aria-pressed="false">Все 5★</button></div></div>
+<p id="mcStatus" role="status"></p>
+<div id="mcReport" hidden>
+<div id="verdict" data-distant aria-live="polite"><span id="fortune"></span><div><strong id="fortuneLabel"></strong><small id="fortuneText"></small></div></div><div class="mcGrid">
+<div class="mcReadout">
+ <div class="mcResult">
+  <div class="mcPlanet">
+   <svg viewBox="0 0 212 154" aria-hidden="true">
+    <defs>
+     <radialGradient id="eclipseOrb" cx=".62" cy=".7" r=".75">
+      <stop stop-color="#0a122c"/><stop offset=".65" stop-color="#172553"/><stop offset=".88" stop-color="#464d88"/><stop offset="1" stop-color="#ffda97"/>
+     </radialGradient>
+     <path id="orbitSpark" d="M0 -11 Q1 -1 9 0 Q1 1 0 11 Q-1 1 -9 0 Q-1 -1 0 -11Z"/>
+    </defs>
+    <g fill="none" stroke="#ffdc98" transform="translate(106 77) rotate(-22)">
+     <circle r="70" stroke-opacity=".45" stroke-dasharray="1 5"/>
+     <circle r="64" stroke-opacity=".4"/>
+     <ellipse rx="108" ry="21" stroke-opacity=".9"/>
+     <ellipse rx="96" ry="25" stroke-opacity=".55"/>
+     <circle r="58" stroke-width="1.3" fill="url(#eclipseOrb)"/>
+     <path d="M-108 0 C-108 47 108 47 108 0" stroke-opacity=".9" />
+    </g>
+    <g fill="#ffe8aa">
+     <use href="#orbitSpark" transform="translate(186 62) scale(1.15)"/>
+     <use href="#orbitSpark" transform="translate(43 50) scale(.72)"/>
+     <use href="#orbitSpark" transform="translate(73 123) scale(.68)"/>
+     <use href="#orbitSpark" transform="translate(19 73) scale(.48)"/>
+     <circle cx="174" cy="98" r="2"/><circle cx="187" cy="80" r="1"/>
+     <circle cx="143" cy="18" r="2"/><circle cx="48" cy="19" r="1"/>
+    </g>
+   </svg>
+   <b id="mcActual"></b><span>В журнале</span>
+  </div>
+  <div class="mcPair"><div>В среднем<b id="mcMean"></b></div><div>Разница<b id="mcDelta"></b></div></div>
+ </div>
+<div class="mcStripe"><i id="segLess"></i><i id="segSame"></i><i id="segMore"></i></div>
+<div class="mcNumbers shares"><div>Меньше<b id="mcLess"></b></div><div>Столько же<b id="mcSame"></b></div><div>Больше<b id="mcMore"></b></div></div>
+</div>
+<div class="mcRight"><div class="mcScroller" role="group" aria-label="Как часто выпадает разное число 5★"><div id="mcChart"></div></div><small id="mcHint" aria-live="polite"></small></div></div>
+</div>
+<div class="line mcFooter"><details><summary>Условия расчёта</summary>
+<p>Сравниваем число выпадений при таком же количестве молитв, включая крутки после последней 5★. Повторы считаются. Расчёт учитывает шанс 5★, 50/50, гарант и «Пленительное сияние». Результаты немного меняются при повторе.</p>
+<p>По умолчанию начинаем с нуля без гаранта. Если до первой записи уже были крутки, задай условия вручную или исключи первую серию. В этом режиме после первой стандартной 5★ принимаем один проигрыш и гарант, после ивентовой — нулевую серию без гаранта.</p>
+<label><input type="checkbox" id="mcAfter"> Считать с молитвы после первой 5★</label>
+<div id="mcCustom"><label>Круток с последней 5★ <input type="number" min="0" max="89" id="mcPity" value="0"></label>
+<label>Проигрышей подряд <select id="mcLosses"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label><input type="checkbox" id="mcGuarantee"> Был гарант</label></div></details>
+<button id="mcRun"><svg class="icon" aria-hidden="true"><use href="#syncI"/></svg> Повторить расчёт</button></div>
+</section>
+
+<div class="grids">
+<section class="seasons">
+ <div class="tide" data-distant>
+  <div class="orbitSky"><i></i><i></i></div>
+  <div><div class="skyLabel"><i></i>По месяцам</div><h2>Ритм молитв</h2><div id="gemTotal"></div></div>
+  <div class="peak"><small id="peakName"></small><b id="peakTotal"></b><span>Самый активный месяц</span></div>
+ </div>
+ <div class="waveWrap"><div id="monthly"></div></div>
+ <div class="activity">
+  <div><div class="skyLabel"><i></i>Активность</div><b id="daysActive"></b><small id="dayInfo"></small></div>
+  <div class="scrollHeat"><div id="heat"></div></div>
+ </div>
+</section>
+<section class="panel intervals"><div class="skyLabel"><i></i>Полные серии</div><h2>Круток до 5★</h2><small id="seriesSummary"></small><div id="distribution"></div></section>
+<section class="panel popular"><div class="skyLabel"><i></i>Рейтинг</div><div class="almanacHeading"><h2 id="rankTitle">Частые персонажи</h2></div><div id="ranking"></div></section>
+</div>
+<section class="panel constellationPanel" id="constellations" hidden>
+<div class="skyLabel"><i></i>Коллекция</div><div class="line"><h2>Созвездия 5★</h2><small id="uniqueCount"></small></div>
+<p class="subtle">Уровень рассчитан по копиям из журнала. Активация созвездий и копии из других источников в нём не видны.</p>
+<div id="roster"></div>
+</section></section><div id="dashboard">
+<section id="legend">
+<div class="line head">
+<div><h1>История легендарок</h1><div id="stats"></div></div>
+<div class="modes"><div class="switch" aria-label="Вид истории"><button id="cards" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cardsI"/></svg> Карточки</button><button id="bars" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#barsI"/></svg> График</button><button id="list" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#listI"/></svg> Список</button></div><button id="exportHome" class="makeCard" aria-label="Создать карточку итогов" title="Создать карточку итогов" hidden>Итоги</button></div></div>
+<div id="carousel"><button id="back" class="round" aria-label="К новым" hidden><svg class="icon" aria-hidden="true"><use href="#nextI"/></svg></button><div id="gallery"></div><button class="round" id="ahead" aria-label="К старым" hidden><svg class="icon" aria-hidden="true"><use href="#nextI"/></svg></button></div>
+<div id="graph" hidden><div class="scale"><small>90</small><small>60</small><small>30</small><small>0</small></div><div class="chart" id="chart"></div>
+<div id="chartPager" hidden>
+<button class="round" id="chartPrev" aria-label="К новым выпадениям"><svg class="icon" aria-hidden="true"><use href="#nextI"/></svg></button>
+<span id="chartRange" aria-live="polite"></span>
+<button class="round" id="chartNext" aria-label="К старым выпадениям"><svg class="icon" aria-hidden="true"><use href="#nextI"/></svg></button>
+</div></div>
+<div id="ledger" hidden></div>
+<div class="aura">
+<div id="radiance">
+<div class="seal"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg></div>
+<div><div class="shine">Пленительное сияние</div><small id="outcome"></small></div>
+<div id="chain"></div>
+<button class="help" aria-label="Как учитывается сияние" aria-expanded="false" aria-controls="explain" title="Как учитывается сияние"><svg class="icon" aria-hidden="true"><use href="#infoI"/></svg></button></div>
+<div id="explain" hidden><p>Три проигрыша 50/50 подряд активируют сияние. После обычного гаранта следующая 5★ тоже будет ивентовой. Промежуточные гаранты не прерывают серию. <a href="https://genshin.hoyoverse.com/en/news/detail/125274" target="_blank" rel="noreferrer">Правила HoYoverse ↗</a></p>
+<p>Журнал не отмечает срабатывание сияния. Расчёт по именам предполагает, что история полная и началась без гаранта. Для первого персонажа крутки считаются от начала файла. После двух проигрышей расчёт оставляет 50%. В калькуляторе можно проверить гипотезу с 75%.</p>
+<p>Калькулятор оценивает шанс получить нужное число копий. Ручной сценарий меняет только следующую 5★. Модель начинает с 0,6%, с 74-й молитвы добавляет по 6 процентных пунктов за шаг. На 90-й шанс 5★ достигает 100%.</p></div>
+</div></section>
+<article id="wishPlan">
+<section class="hero panel" aria-label="Прогноз молитв">
+ <div class="planScene" aria-hidden="true">
+  <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" fill="none">
+   <g id="stars"></g>
+   <g stroke="#ffe2ad" stroke-width=".7">
+    <circle cx="500" cy="150" r="222" opacity=".34"/><circle cx="500" cy="150" r="213" stroke-dasharray="1 7" opacity=".6"/>
+    <ellipse cx="500" cy="150" rx="375" ry="94" transform="rotate(-14 500 150)" opacity=".5"/>
+    <ellipse cx="500" cy="150" rx="346" ry="115" transform="rotate(18 500 150)" opacity=".25"/>
+   </g>
+   <g fill="#ffe5ac"><path id="planSpark" d="M0-9Q1 0 7 0Q1 0 0 9Q-1 0-7 0Q-1 0 0-9" transform="translate(294 70)"/><path d="M712 140l3 10 6 2-6 2-3 10-3-10-6-2 6-2Z"/></g>
+  </svg>
+  <img id="planArt" alt="" decoding="async">
+ </div>
+ <div class="planIdentity">
+  <div class="skyLabel"><i></i><span id="planCategory">Молитва события</span></div>
+  <h2 id="planName">План молитв</h2>
+  <div id="pickActions"><button id="pickHero" aria-haspopup="dialog"><span>Выбрать героя</span><svg class="icon"><use href="#nextI"/></svg></button>
+  <button id="freePlan" class="round" title="Снять выбор героя" aria-label="Снять выбор героя" hidden><svg class="icon"><use href="#closeI"/></svg></button></div>
+  <small id="planNote" hidden></small>
+ </div>
+ <div class="planResult">
+  <div id="probLabel"></div>
+  <div id="chance" class="pct" aria-live="polite"></div>
+  <div id="guarantee"></div>
+ </div>
+</section>
+<div class="pityBar">
+ <div class="pityLabel"><svg class="icon"><use href="#wish"/></svg><span id="pityLabel">После 5★</span><b id="pity"></b></div>
+ <div class="track"><div id="progress"></div></div>
+ <div id="left"></div><span id="badge" hidden></span>
+</div>
+<section class="panel calc"><div class="line budgetRow"><h2><svg viewBox="0 0 48 48" class="planEmblem" aria-hidden="true">
+<defs>
+ <linearGradient id="facet" x2=".85" y2="1"><stop stop-color="#ffefa4"/><stop offset=".48" stop-color="#f5ad96"/><stop offset="1" stop-color="#ae7aea"/></linearGradient>
+ <linearGradient id="frost" x2="1" y2=".7"><stop stop-color="#a2f5fe"/><stop offset="1" stop-color="#7b83f4"/></linearGradient>
+</defs>
+<circle cx="24" cy="24" r="19" fill="#192143" stroke="#ffda93" stroke-width="1.5"/>
+<path d="M24 3C7 11 9 28 28 35L9 39Q-4 18 24 3Z" fill="url(#facet)"/>
+<path d="M24 45C41 37 39 20 20 13L39 9Q52 30 24 45Z" fill="url(#frost)"/>
+<path d="M24 6 29 19 42 24 29 29 24 42 19 29 6 24 19 19Z" fill="#fff4d7"/>
+<path d="M24 12 24 24 12 24 21 21Z M24 36V24H36L27 27Z" fill="url(#frost)"/>
+<path d="M24 12 24 24 36 24 27 21Z M24 36V24H12L21 27Z" fill="url(#facet)"/>
+</svg>Бюджет</h2><select id="unit" aria-label="Единица бюджета"><option value="1">Молитвы</option><option value="160">Примогемы</option></select></div>
+<div class="balance"><div class="manual"><button id="minus" aria-label="Уменьшить на одну молитву">−</button><input id="funds" aria-label="Бюджет" type="number" min="0" step="1" value="30"><button id="plus" data-add="1" aria-label="Добавить одну молитву">+</button></div><div class="equivalence"><span id="budget"></span><small id="gems"></small></div></div>
+<input aria-label="Количество молитв" id="slider" type="range" min="0" max="180" value="30">
+<div class="quick"><button data-add="10">+10</button><button data-add="30">+30</button><button data-add="90">+90</button><button id="resetPlan">Сбросить</button></div>
+<div class="conditions"><div class="choices"><label>Уже есть<select id="owned"><option value="0">Нет героя</option><option value="1">C0</option><option value="2">C1</option><option value="3">C2</option><option value="4">C3</option><option value="5">C4</option><option value="6">C5</option></select></label><label>Цель<select id="goal"><option value="1">C0</option><option value="2">C1</option><option value="3">C2</option><option value="4">C3</option><option value="5">C4</option><option value="6">C5</option><option value="7">C6</option></select></label></div>
+<div class="line mode"><label for="mode">Следующая 5★</label>
+<select id="mode"><option value="auto" id="auto"></option><option value="1">Гарант · 100%</option><option value=".5">Обычный шанс · 50%</option><option value=".75">Гипотеза · 75%</option></select></div></div></section><section class="panel forecast">
+<div class="line"><h2><svg viewBox="0 0 48 48" class="planEmblem" aria-hidden="true">
+<circle cx="24" cy="24" r="17" fill="none" stroke="#98ebfa" stroke-width="1.4"/>
+<ellipse rx="24" ry="7" cx="24" cy="24" fill="none" stroke="#ffc483" stroke-width="1.25" transform="rotate(-35 24 24)"/>
+<path fill="#cbffff" d="M24 2Q26 23 39 24Q26 26 24 46Q22 26 9 24Q22 22 24 2Z"/>
+<path fill="#53aba9" d="M24 12 28 24 24 36 20 24Z"/>
+<path fill="#ffda8e" d="M10 5L12 10 17 12 12 14 10 19 8 14 3 12 8 10Z"/>
+</svg>Прогноз</h2><small id="need"></small></div>
+<div id="plot" role="img">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fillCurve" x2="0" y2="1"><stop stop-color="#74e2cf" stop-opacity=".29"/><stop offset="1" stop-color="#74e2cf" stop-opacity=".02"/></linearGradient></defs><path id="area" fill="url(#fillCurve)"/><path id="curve" stroke="#92eade" stroke-width="2.6" vector-effect="non-scaling-stroke" fill="none"/></svg>
+<div id="soft"></div><div id="hard"></div><div id="needle"></div><div id="dot"></div>
+<div id="marker"></div><div id="tip" hidden></div>
+<div class="yticks"><span>100%</span><span>50%</span><span>0%</span></div>
+<div class="xticks"><span id="axisStart"></span><span id="axisMid"></span><span id="axisEnd"></span></div>
+</div>
+<div class="line landmarks"><span id="softNote"></span><span id="hardNote"></span></div>
+<div id="breakpoints"><div class="line"><span>Пороги вероятности</span><small id="bpUnits">Молитвы</small></div>
+<div id="thresholds"></div></div>
+</section>
+<div class="planNotes">
+ <details><summary>Как устроен расчёт</summary>
+ <p>План рассчитан на баннеры персонажей I и II. Выбор героя задаёт цель и подставляет число копий из журнала. Список не отражает текущую ротацию. Если история неполная, укажи свой уровень вручную.</p>
+ <p>Каждая ивентовая 5★ считается копией выбранного героя. Ручное изменение шанса действует на первую 5★. Кнопки +10, +30 и +90 добавляют молитвы. Нажми на кривую или порог вероятности, чтобы установить бюджет.</p>
+ <div id="last"></div></details><span id="any"></span>
+</div>
+</article>
+<dialog id="targetPicker" aria-labelledby="pickerTitle">
+ <div class="line"><h2 id="pickerTitle">Выбери героя</h2><button id="closePicker" class="round" aria-label="Закрыть"><svg class="icon"><use href="#closeI"/></svg></button></div>
+ <p>Можно выбрать 5★ вне текущих баннеров.</p>
+ <input type="search" id="pickerSearch" placeholder="Поиск по имени" aria-label="Поиск героя">
+ <div id="prism" role="group" aria-label="Стихия героя"></div>
+ <div id="pickGrid"></div>
+ <div class="noHeroes"><p id="noTarget" hidden>Никого не нашли. Попробуй другое имя.</p><button id="showHeroes" type="button">Все герои</button></div>
+</dialog></div>
+<section class="journal">
+<div class="archiveHead">
+<svg class="bookSky" viewBox="0 0 660 240" fill="none" aria-hidden="true">
+ <g transform="rotate(-12 330 120)" stroke="#ffdc98">
+  <ellipse cx="330" cy="120" rx="320" ry="71" stroke-width=".9"/>
+  <ellipse cx="330" cy="120" rx="304" ry="66" stroke-dasharray="3 6"/>
+  <circle cx="330" cy="120" r="147" stroke="#f4dcaa" stroke-width="1"/>
+  <circle cx="330" cy="120" r="154" stroke-dasharray="1 5.45" stroke-width="4"/>
+  <path stroke="none" fill="#fff1bb" d="M166 54 169 64 179 67 169 70 166 80 163 70 153 67 163 64Z M532 161 535 171 545 174 535 177 532 187 529 177 519 174 529 171Z"/>
+ </g>
+</svg>
+ <div><div class="skyLabel"><i></i><span id="logPool"></span></div><h2 id="title">Последние молитвы</h2><small id="logPeriod"></small></div>
+ <button id="more">Вся история <svg class="icon" aria-hidden="true"><use href="#arrowI"/></svg></button>
+ <div id="loot" role="group" aria-label="Фильтр по редкости"></div>
+</div>
+<div id="filters" class="filters" hidden>
+<button id="tune" aria-expanded="false" aria-controls="itemFilter subBanner fromDay toDay"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5h3m4 0h7M1 11h7m4 0h3"/><circle cx="6" cy="5" r="2"/><circle cx="10" cy="11" r="2"/></svg><span id="tuneText">Фильтры</span></button>
+ <label class="find"><svg class="icon" aria-hidden="true"><use href="#findI"/></svg><input type="search" id="search" title="Поиск по имени или номеру молитвы" aria-label="Поиск по имени или номеру" placeholder="Имя или № молитвы"></label>
+ <select id="itemFilter" aria-label="Тип выпадения"><option value="">Все типы</option><option value="hero">Персонажи</option><option value="weapon">Оружие</option></select>
+ <select aria-label="Баннер персонажа" id="subBanner" title="Счётчик у баннеров общий"><option value="">Оба баннера</option><option value="301">Баннер I</option><option value="400">Баннер II</option></select>
+ <label class="dateField">С <input id="fromDay" type="date" aria-label="С даты"></label><label class="dateField">По <input id="toDay" type="date" aria-label="По дату"></label>
+ <button id="clearLog">Сбросить</button>
+ <div class="logSummary"><button id="backStats" hidden>← К статистике</button><span id="selection" hidden></span><small id="count" role="status" aria-live="polite"></small><button id="orderLog" aria-pressed="false">Сначала новые ↓</button></div>
+</div>
+<div class="table">
+ <div class="row columns"><span>№</span><span>Предмет или герой</span><span>Редкость</span><span>Тип</span><span class="seriesTitle" title="Порядковый номер в серии после предыдущей 5★">В серии</span><span>Время сервера</span></div>
+ <div id="rows"></div>
+ <div id="emptyLog" hidden>
+  <div class="lostOrbit" aria-hidden="true"><svg viewBox="0 0 132 76" stroke="currentColor" fill="none">
+   <ellipse cx="66" cy="38" rx="64" ry="16" transform="rotate(-18 66 38)" opacity=".62"/>
+   <circle cx="66" cy="38" r="35" stroke-dasharray="1 4"/><circle cx="66" cy="38" r="29" opacity=".46"/>
+   <g stroke-width="2"><circle cx="63" cy="34" r="13"/><path d="m72 44 13 13"/></g>
+   <path fill="currentColor" d="m63 26 2 6 5 2-5 2-2 6-2-6-5-2 5-2zm38-19 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  </svg></div>
+  <h3 id="emptyLogTitle">Ничего не найдено</h3><p id="emptyLogTip"></p>
+  <button id="emptyReset" type="button">Показать все молитвы</button>
+ </div>
+</div>
+<small id="partialSeries" hidden>* Начало первой серии неизвестно. Счёт идёт с первой доступной молитвы.</small>
+<footer class="line" id="pages" hidden><button id="prev">← Назад</button><div id="page"></div><button id="next">Далее →</button></footer></section>
+<div class="bottom"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> Журнал хранится на этом компьютере. Данные в игре могут обновляться с задержкой до часа.</div></div></main><footer class="wrap atlas-site-footer" aria-label="О сервисе и авторских правах"><div role="note" class="atlas-neutral-preview-note"><strong>Атлас молитв — неофициальный некоммерческий фан-сервис.</strong> Не связан с HoYoverse и не одобрен компанией. Игровые изображения служат для узнавания персонажей и предметов в журнале, калькуляторе и аналитике. <details class="atlas-fan-credits"><summary>Авторские права и источники</summary><p>Genshin Impact, персонажи, предметы, игровые иллюстрации и связанные обозначения принадлежат miHoYo / HoYoverse и соответствующим правообладателям. © All rights reserved by miHoYo. Other properties belong to their respective owners.</p><p>Независимая фанатская разработка, без монетизации. Это не официальный продукт, не коллекция исходных игровых ассетов и не предложение их загрузить отдельным архивом. Для отдельных кроссоверных и неиспользуемых вариантов оставлены нейтральные обозначения. В исходном сборщике портретов использовались каталоги <a href="https://github.com/theBowja/genshin-db" target="_blank" rel="noopener noreferrer">genshin-db</a>, <a href="https://enka.network/" target="_blank" rel="noopener noreferrer">Enka Network</a> и <a href="https://hakush.in/" target="_blank" rel="noopener noreferrer">Hakush.in</a>. Для части файлов точный первоисточник и отдельные лицензионные условия не подтверждены; ссылки не означают передачу прав или одобрение авторами каталогов.</p><p>Если вы правообладатель или обнаружили неточную атрибуцию, сообщите через <a href="https://github.com/greekgodenjoyer/Wish_atlas/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> (пожалуйста, не прикладывайте личную историю молитв, ключи или токены). См. <a href="https://www.hoyolab.com/article/142895" target="_blank" rel="noopener noreferrer">официальные правовые разъяснения Genshin Impact</a>.</p></details></div></footer>
+<dialog id="detail" aria-labelledby="dName"><div class="detailArt"></div>
+<button id="expand" class="round" title="Показать иллюстрацию целиком" aria-label="Показать иллюстрацию целиком" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button><div class="detailText"><div class="detailCrown"><div class="stars">★★★★★</div><div id="dType"></div></div><h2 id="dName"></h2><p id="dCaption"></p><div id="affinity"></div><dl class="wishTicket"><dt>Круток до 5★</dt><dd id="dPity"></dd><dt>В примогемах</dt><dd id="equiv" title="Эквивалент круток по 160 примогемов"></dd></dl><dl class="wishDate"><dt>Номер молитвы</dt><dd id="dNum"></dd><dt>Время сервера</dt><dd id="dDate"></dd></dl><div id="copies"></div><div id="heroLevels"></div>
+<div class="line"><button class="round" id="earlier" aria-label="Предыдущий персонаж"><svg class="icon" aria-hidden="true"><use href="#nextI"/></svg></button><small id="position"></small><button class="round" id="later" aria-label="Следующий персонаж"><svg class="icon" aria-hidden="true"><use href="#nextI"/></svg></button></div></div><button id="close" aria-label="Закрыть" class="round"><svg class="icon" aria-hidden="true"><use href="#closeI"/></svg></button></dialog>
+<dialog id="poster" aria-labelledby="posterTitle">
+<div class="line"><h2 id="posterTitle">Итоги молитв</h2><button id="hidePoster" class="round" aria-label="Закрыть"><svg class="icon"><use href="#closeI"/></svg></button></div>
+<div class="canvasBox"><canvas id="picture" width="1600" height="1000" aria-label="Карточка с итогами молитв"></canvas><span role="status" id="waitCard"></span></div>
+<div class="posterOptions">
+<div class="paperGroup" role="group" aria-label="Формат карточки">
+ <button data-paper="wide" aria-pressed="true"><i></i>16 : 10</button>
+ <button data-paper="story" aria-pressed="false"><i></i>9 : 16</button>
+</div>
+<label>Подпись на PNG<input id="paperName" type="text" maxlength="18" autocomplete="off" placeholder="Атлас молитв"></label><label>Период<select id="posterYear"><option value="">Вся история</option></select></label>
+<label>Герой на обложке<select id="lead"></select></label>
+<label hidden>Оформление<select id="theme"><option value="sky">Звёздное небо</option><option value="amber">Закат</option><option value="ice">Полярное сияние</option></select></label>
+<div class="paperPalette" role="group" aria-label="Оформление">
+ <button data-wash="sky" aria-pressed="true"><i></i>Ночь</button>
+ <button data-wash="amber" aria-pressed="false"><i></i>Закат</button>
+ <button data-wash="ice" aria-pressed="false"><i></i>Сияние</button>
+</div>
+<button id="savePoster" class="makeCard"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Скачать PNG</button>
+<small><span id="paperSize">1600 × 1000</span> · Без UID и точных дат</small></div>
+</dialog>
+
+
+<template id="welcomeTemplate"><aside id="demoStrip" aria-label="Знакомство с Атласом">
+ <svg class="citadel" aria-hidden="true" viewBox="0 0 600 100" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#162954"/><stop offset=".52" stop-color="#767eb7"/><stop offset=".84" stop-color="#f4b49b"/><stop offset="1" stop-color="#ffe3bb"/></linearGradient>
+  <radialGradient id="daylight"><stop stop-color="#fffde4"/><stop offset=".34" stop-color="#ffe2bc" stop-opacity=".84"/><stop offset="1" stop-color="#ffc599" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#fff4ca"/><stop offset="1" stop-color="#b69899"/></linearGradient>
+  <g id="spire">
+   <path d="M-8 0V-25L-11-30H-8L-3-38 0-55 3-38 8-30H11L8-25V0" fill="#3d406c"/>
+   <path d="M0-55L-1-32 -8-30 -3-38M-10-30H10L7-28H-8M-8-26H-2V0H-8" fill="url(#ivory)"/>
+   <path d="M-4-21V-11M3-20V-11" stroke="#ffe6a1" stroke-width="1.4"/>
+  </g>
+  <path id="island" d="M0 0L6-5 23-6 44-2 54-7 74 0 61 6 48 7 45 14 38 15 33 31 29 19 22 14 17 4Z"/>
+ </defs>
+ <path fill="url(#dusk)" d="M0 0H600V100H0Z"/>
+ <ellipse cx="328" cy="60" rx="168" ry="81" fill="url(#daylight)"/>
+ <circle cx="328" cy="60" r="35" fill="#fff8de"/>
+ <g stroke="#ffe0a0" stroke-width=".65"><circle cx="328" cy="60" r="40"/><circle cx="328" cy="60" r="43" stroke-dasharray="1 4"/>
+ <path d="M57 99Q362-50 528 50M217 95Q413-11 598 7" opacity=".8"/></g>
+ <path fill="#ffe9d1" opacity=".65" d="M78 60L250 51 226 56H362L199 65ZM335 43L440 36 433 41 498 38 482 44Z"/>
+ <g fill="#474870"><use href="#island" transform="translate(203 49) scale(.55)"/><use href="#island" transform="translate(409 34) scale(.35)"/><use href="#island" transform="translate(278 66) scale(1.35 1.25)"/></g>
+ <g><use href="#spire" transform="translate(221 48) scale(.45)"/><use href="#spire" transform="translate(420 34) scale(.27)"/>
+ <use href="#spire" transform="translate(361 65) scale(.56)"/><use href="#spire" transform="translate(293 65) scale(.58)"/><use href="#spire" transform="translate(340 64) scale(.78)"/><use href="#spire" transform="translate(312 65) scale(1.05)"/>
+ <path d="M222 46Q257 83 313 54M338 48Q378 70 422 33" stroke="#424573" stroke-width="2"/>
+ <path d="M280 61L369 62 346 66H289Z" fill="#ffe8b5"/>
+ <path d="M312 2L314 10 322 12 314 14 312 22 310 14 302 12 310 10Z" fill="#fff1bb"/></g>
+ <path d="M0 44Q136 40 181 70Q222 52 245 80Q279 60 345 98Q370 74 405 81Q413 59 460 65Q492 37 600 56V100H0Z" fill="#8886b0"/>
+ <path d="M0 48Q139 36 171 78Q212 70 222 88Q258 72 292 96L368 100Q390 75 437 84Q479 56 516 65L600 36V100H0Z" fill="#354270"/>
+ <path d="M51 100Q108 52 184 85Q244 79 275 100M389 100Q457 73 486 85Q544 44 600 76V100Z" fill="#132345"/>
+ <path d="M110 81Q180 78 219 90L258 87 310 97 251 92 214 95ZM351 91L410 83 447 85 477 78 521 78 445 89 407 87Z" fill="#ffe3ae" opacity=".6"/>
+ <g fill="#fff1c6"><circle cx="232" cy="16" r="1.25"/><circle cx="261" cy="27" r="1.15"/><circle cx="380" cy="10" r="1.25"/><circle cx="199" cy="40" r="1"/><circle cx="289" cy="13" r="1.5"/><path d="M265 26L268 33 276 36 268 38 265 46 263 38 255 36 263 33ZM375 37L377 42 382 44 377 45 375 51 373 45 369 44 373 42Z"/></g>
+ <path d="M169 26l9 2 5-6-4 10ZM187 22l5 1 4-5-4 8ZM387 22l6 1 4-6-4 9Z" fill="#fff0ce"/>
+</svg>
+
+ <svg class="inkSky" width="540" height="74" viewBox="0 0 540 74" fill="none" aria-hidden="true">
+  <defs>
+   <linearGradient id="inkTrail"><stop stop-color="#E9F5FF" stop-opacity="0"/><stop offset=".55" stop-color="#FCE6B5"/><stop offset="1" stop-color="#B1BEFF" stop-opacity="0"/></linearGradient>
+   <radialGradient id="inkGlow"><stop stop-color="#fff4ce"/><stop offset=".29" stop-color="#ffbd66" stop-opacity=".48"/><stop offset="1" stop-color="#fac673" stop-opacity="0"/></radialGradient>
+   <path id="inkStar" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7" fill="#fff2c1"/>
+  </defs>
+  <g stroke="url(#inkTrail)">
+   <path d="M0 70Q190 100 321 28T569 8" stroke-opacity=".34"/>
+   <path d="M0 12Q209 143 541 1" stroke-opacity=".27"/>
+   <path d="M-40 90Q91-42 354 31T558 43" stroke-opacity=".27"/>
+   <path d="M30 57L144 44 204 60 266 38 336 46 366 20 404 25 452 0 534 19" stroke-opacity=".74"/>
+   <path d="M266 38L226 14 173-6" stroke-opacity=".65"/>
+  </g>
+  <g fill="#8fc3f1"><circle cx="144" cy="44" r="1.6"/><circle cx="204" cy="60" r="2"/><circle cx="226" cy="14" r="1.9"/><circle cx="336" cy="46" r="1.8"/><circle cx="404" cy="25" r="1.4"/></g>
+  <circle cx="266" cy="38" r="23" fill="url(#inkGlow)"/><circle cx="266" cy="38" r="10" stroke="#FFE5B5" stroke-opacity=".5"/>
+  <use href="#inkStar" transform="translate(266 38) scale(1.45)"/><use href="#inkStar" transform="translate(366 20) scale(.78)"/><use href="#inkStar" transform="translate(184 24) scale(.48)"/>
+ </svg>
+ <svg class="inkBook" aria-hidden="true" viewBox="0 0 92 76" fill="none">
+  <defs>
+   <linearGradient id="inkCover" x2="0" y2="1"><stop stop-color="#738DBF"/><stop offset=".43" stop-color="#3C537D"/><stop offset="1" stop-color="#171D3E"/></linearGradient>
+   <linearGradient id="inkPage" x2=".68" y2="1"><stop stop-color="#fff9de"/><stop offset="1" stop-color="#d69950"/></linearGradient>
+  </defs>
+  <circle cx="43" cy="39" r="32" stroke="#e9ce87" stroke-opacity=".38" stroke-dasharray="1 3"/>
+  <circle cx="43" cy="39" r="27" stroke="#f4d79f" stroke-opacity=".47" stroke-width=".75"/>
+  <ellipse cx="44" cy="39" rx="43" ry="13.5" transform="rotate(-24 44 39)" stroke="#fee2ae" stroke-opacity=".62"/>
+  <g stroke="#ffe8b6" stroke-linejoin="round">
+   <path d="M10 34Q29 31 43 42Q57 31 76 34L79 60Q60 54 43 65Q26 54 7 60Z" fill="#253252" stroke-width="1.7"/>
+   <path d="M14 29Q30 27 43 39Q56 27 72 29L75 56Q56 53 43 62Q30 53 11 56Z" fill="url(#inkPage)"/>
+   <path d="M43 38Q31 25 18 25L15 52Q29 50 43 61Q57 50 71 52L68 25Q55 25 43 38Z" fill="url(#inkCover)" stroke-width="1.6"/>
+   <path d="M43 38V61M21 34Q30 34 37 41M21 39Q30 39 37 46M21 44Q30 44 37 51M49 51Q57 45 65 45" opacity=".84"/>
+  </g>
+  <path d="M42 9Q43 19 52 20Q43 21 42 31Q41 21 32 20Q41 19 42 9M20 9L21 13 25 14 21 15 20 19 19 15 15 14 19 13Z" fill="#FFE3A3"/>
+  <path d="M51 43Q51 23 62 16L61 22Q66 12 83 6Q81 20 75 25L70 26L73 27Q67 34 59 35Z" fill="url(#inkPage)" stroke="#fff1c6"/>
+  <path d="M49 49Q51 37 75 14" stroke="#89633E" stroke-width="1.5"/>
+ </svg>
+ <div id="introCopy">
+  <strong class="fullHint">Добро пожаловать в Атлас</strong><strong class="shortHint">Листай героев</strong>
+  <span>Сейчас открыт пример. Нажми на портрет или загрузи свою историю.</span>
+ </div>
+ <button id="guideOpen" type="button" aria-haspopup="dialog" aria-controls="atlasStart">
+  <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.45" stroke-linejoin="round">
+   <circle cx="12" cy="12" r="9.2"/><path d="M16.9 6.6 14 14 7.1 17.4 10 10Z"/><circle cx="12" cy="12" r=".85" fill="currentColor"/><path d="M12 0V4M12 20V24M0 12H4M20 12H24"/>
+  </svg>
+  <span class="fullHint">Путеводитель</span><span class="shortHint">С чего начать</span>
+  <svg class="icon" aria-hidden="true"><use href="#nextI"/></svg>
+ </button>
+ <button type="button" id="introClose" aria-label="Скрыть подсказку"><svg class="icon" aria-hidden="true"><use href="#closeI"/></svg></button>
+</aside>
+</template>
+<dialog id="atlasStart" aria-labelledby="startHeading" aria-describedby="guideLead">
+ <div class="startArt">
+  <div class="skyLabel"><i></i>Путеводитель</div>
+  <h2 id="startHeading">С чего начать</h2>
+  <p id="guideLead">Исследуй пример истории без входа в аккаунт.</p>
+  <form method="dialog"><button aria-label="Закрыть путеводитель" class="round"><svg class="icon"><use href="#closeI"/></svg></button></form>
+ </div>
+ <div class="journeys">
+  <button type="button" id="visitCard" class="journey">
+   <span class="guideIllustration guidePortraits" id="tourPortraits" aria-hidden="true"></span>
+   <span class="routeText"><strong id="guideCardTitle">Карточка героя</strong><span id="guideCardInfo"></span></span>
+   <svg class="icon" aria-hidden="true"><use href="#nextI"/></svg>
+  </button>
+  <button type="button" id="visitPlan" class="journey">
+   <span class="guideIllustration guideMeter" aria-hidden="true">
+    <svg viewBox="0 0 150 150" fill="none">
+     <circle cx="75" cy="75" r="65" stroke="#ffda97" stroke-dasharray="1.6 5.2" stroke-width="5" opacity=".64"/>
+     <circle cx="75" cy="75" r="58" stroke="#ffdc9436" stroke-width="3"/>
+     <circle id="tourProgress" cx="75" cy="75" r="58" stroke="#ffdf9b" pathLength="100" stroke-width="3.5" transform="rotate(-90 75 75)"/>
+     <path d="M75 0 Q76 12 87 16 Q76 18 75 30 Q73 18 63 16 Q74 12 75 0 M106 115 L109 122 117 124 109 126 106 134 103 126 95 124 103 122Z" fill="#ffdf9b"/>
+    </svg>
+    <span id="guideTotal"></span>
+   </span>
+   <span class="routeText"><strong id="guidePlanTitle">План молитв</strong><span id="guidePlanInfo"></span></span>
+   <svg class="icon" aria-hidden="true"><use href="#nextI"/></svg>
+  </button>
+  <button type="button" id="visitStats" class="journey">
+   <span class="guideIllustration guidePlan" aria-hidden="true">
+    <svg viewBox="0 0 200 65"><path d="M2 59 Q73 56 84 36 T153 14 H197" fill="none" stroke="#8ef6e7" stroke-width="2.5"/><path d="M91 14 94 26 105 29 94 32 91 43 88 32 77 29 88 26Z" fill="#ffe6a2"/></svg>
+   </span>
+   <span class="routeText"><strong>Статистика</strong><span id="guideStatsInfo"></span></span>
+   <svg class="icon" aria-hidden="true"><use href="#nextI"/></svg>
+  </button>
+ </div>
+ <div class="tourArchive">
+  <span class="archiveSeal" aria-hidden="true"><svg class="icon"><use href="#astrolabe"/></svg></span>
+  <div><strong>Хочешь увидеть свои молитвы?</strong><p>Выбери файл в формате Atlas или UIGF. Демо в архив не попадёт.</p></div>
+  <button type="button" id="whereFile">Где взять файл?</button>
+ </div>
+ <div class="startActions">
+  <button type="button" id="startDone">Вернуться в демо</button>
+  <button type="button" id="startImport">Импорт истории <svg class="icon" aria-hidden="true"><use href="#nextI"/></svg></button>
+ </div>
+</dialog>
+
+<dialog id="atlasImport" aria-labelledby="atlasImportTitle">
+  <div class="ai-head">
+    <div class="ai-constellation" aria-hidden="true"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="26" fill="none"/><circle cx="38" cy="38" r="18" fill="none" stroke-dasharray="2 5"/><ellipse cx="38" cy="38" rx="36" ry="12" fill="none" transform="rotate(-33 38 38)"/><path d="M38 9 43 32 65 38 43 43 38 67 32 43 9 38 32 32Z" fill="currentColor" stroke="none"/><circle cx="63" cy="14" r="2.5" fill="currentColor"/></svg></div>
+    <div><div class="ai-kicker">ЛИЧНЫЙ АРХИВ</div><h2 id="atlasImportTitle">Импорт молитв</h2><p>Выбери файл одного профиля. Перед добавлением ты увидишь, что изменится.</p></div>
+    <button id="aiClose" class="ai-close" type="button" aria-label="Закрыть импорт"><svg class="icon" aria-hidden="true"><use href="#closeI"/></svg></button>
+  </div>
+  <ol class="importRoute" aria-label="Шаги импорта">
+    <li aria-current="step"><span>1</span>Источник</li>
+    <li><span>2</span>Проверка</li>
+    <li><span>3</span>Добавление</li>
+  </ol>
+  <div class="ai-body">
+    <div class="ai-privacy">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+      <div><b>Файл остаётся на устройстве</b><span>Записи добавятся только после подтверждения.</span></div>
+    </div>
+    <details class="archiveHelp"><summary>Где взять файл истории?<span class="routeArrow" aria-hidden="true">⌄</span></summary>
+<div class="startTips">
+ <div class="originChoice" role="group" aria-label="Где хранится история">
+  <button type="button" aria-pressed="true" aria-controls="routeGame"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 15 38 20 25 25 20 38 15 25 2 20 15 15Z M20 12 23 20 20 28 17 20Z"/><circle cx="20" cy="20" r="15" stroke-dasharray="2 4"/></svg>Только игра</button>
+  <button type="button" aria-pressed="false" aria-controls="routeUigf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 5H24L32 13V35H8ZM24 5V13H32M14 22L20 28 26 22M20 16V28"/></svg>Трекер</button>
+  <button type="button" aria-pressed="false" aria-controls="routeAtlas"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 9 Q13 6 20 13Q27 6 37 9V32Q27 28 20 35 13 28 3 32ZM20 13V35 M8 16 15 18 M8 21 15 23 M32 16 25 18 M32 21 25 23"/></svg>Атлас</button>
+  <button type="button" aria-pressed="false" aria-controls="routePc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 6H37V28H3ZM20 28V34M12 34H28M7 23H33M15 14H25"/></svg>Windows</button>
+ </div>
+ <div class="trailText" aria-live="polite">
+  <div id="routeGame"><b>Если история пока только в Genshin</b>
+   <p>Открой «Молитвы» и нажми «История». В журнале можно посмотреть крутки, но скачать JSON оттуда нельзя.</p>
+   <div class="gameStrip" aria-label="В меню молитв справа от кнопки «Детали» выбери «История»"><span>Магазин</span><span>Детали</span><strong>История</strong></div>
+   <p>Для импорта нужен экспорт из трекера молитв. Если он у тебя есть, выбери «Трекер» выше. До этого можно изучить демо.</p>
+  </div>
+  <div id="routeUigf" hidden><b>Экспорт из другого трекера</b><ol><li>Выбери свой профиль и открой экспорт молитв.</li><li>Выбери формат UIGF и сохрани JSON одного профиля.</li><li>Нажми «Выбрать файл» и проверь число новых записей.</li></ol></div>
+  <div id="routeAtlas" hidden><b>Из другого браузера или с телефона</b><ol><li>Открой Атлас там, где уже есть твои молитвы.</li><li>В меню аккаунта выбери «Экспорт локального архива».</li><li>Передай сохранённый JSON на это устройство и нажми «Выбрать файл».</li></ol></div>
+  <div id="routePc" hidden><b>Из прежней программы Атласа</b><ol><li>Нажми Win + R и вставь <code>%LOCALAPPDATA%\WishAtlas</code>.</li><li>Найди файл <code>wish_history.json</code>.</li><li>Нажми «Выбрать файл» и открой этот JSON.</li></ol></div>
+ </div>
+</div>
+<details class="extraTools"><summary>Дополнительные инструменты</summary><div class="ai-methods">
+      <details class="ai-method" id="aiPsHelp">
+        <summary><span class="ai-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="m6 8 4 4-4 4m7 0h5"/></svg></span><span><b>PowerShell</b><small>Скопировать команду вручную</small></span><span class="ai-chevron" aria-hidden="true">+</span></summary>
+        <div class="ai-method-content">
+          <p>Для уже сохранённого JSON <b>Atlas или UIGF</b>: команда откроет выбор файла, оставит только поля молитв одного профиля и скопирует их в буфер. Она не открывает игру, сетевые журналы и сохранения браузера.</p>
+          <textarea id="aiPsCode" class="ai-code" rows="6" readonly spellcheck="false" aria-label="Команда PowerShell"></textarea>
+          <button id="aiCopyCommand" class="ai-secondary" type="button">Копировать команду</button>
+          <ol class="ai-instructions">
+            <li>Открой PowerShell обычным пользователем, вставь команду и нажми Enter.</li>
+            <li>Выбери <b>свой JSON-файл</b> с полной историей одного профиля.</li>
+            <li>Вернись сюда, выбери «Вставить JSON» и нажми Ctrl+V.</li>
+          </ol>
+          <p class="ai-muted">Проще всего сразу загрузить JSON в форме. Для экспорта нескольких профилей используй помощник и выбери один.</p>
+        </div>
+      </details>
+      <details class="ai-method" id="aiExeHelp">
+        <summary><span class="ai-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v14H3zM8 21h8M12 18v3m0-13v6m-3-3 3 3 3-3"/></svg></span><span><b>Помощник для Windows</b><small>Портативная программа · EXE</small></span><span class="ai-chevron" aria-hidden="true">+</span></summary>
+        <div class="ai-method-content">
+          <p><b>Первая история — тест:</b> открой помощник и выбери «Симуляция первой истории (демо)». После явного согласия программа создаст вымышленные записи. Сохрани тестовый JSON или скопируй его, затем добавь в Атлас как синтетику.</p><p><b>Готовая настоящая история:</b> выбери сохранённый JSON, при необходимости один профиль. Если уже установлен доверенный прежний Atlas, нажми «Открыть прежний локальный Atlas…», выбери именно свой проверенный EXE и подтверди запуск. Обнови журнал вручную в прежнем приложении. Затем нажми «Прочитать журнал прежнего Atlas», проверь указанный путь и явно подтверди чтение своего экспорта. После проверки сохрани или скопируй очищенные записи. Новый помощник не обращается к игре; работа реального источника не подтверждена.</p><p>Устанавливать ничего не нужно. Ниже — проверенный локальный файл сборки.</p>
+          <a id="aiDownload" class="ai-primary ai-download" aria-disabled="true" data-helper-version="3.0.0" data-helper-sha="289bb54f0989ed13f46b002e0f77960f75e08b53d60827ccb297c149c3ad03ca" data-helper-size="11576345">Скачать Wish Atlas Export</a>
+          <p class="ai-muted">EXE без цифровой подписи. Можно выбрать способ без EXE.</p><p id="aiHelperStatus" class="ai-muted" role="status">Версия 3.0.0 · контрольная сумма в паспорте.</p>
+          <details id="aiHelperDetails" class="ai-helper-info" hidden><summary>Версия и контрольная сумма</summary><p id="aiHelperVersion"></p><code id="aiHelperSha"></code><button id="aiCopyHash" type="button" class="ai-secondary">Копировать SHA-256</button><p><a href="https://github.com/greekgodenjoyer/Wish_atlas" target="_blank" rel="noopener noreferrer">Исходный код и сборки на GitHub</a></p><p><a href="/Wish_atlas/downloads/manifest.json" download>Скачать паспорт сборки</a></p><p>EXE не имеет цифровой подписи издателя. SHA-256 подтверждает совпадение байтов, но не личность издателя. Windows может показать предупреждение SmartScreen; не отключай защиту. Если сомневаешься, используй импорт файла без EXE.</p></details>
+        </div>
+      </details>
+    </div>
+    <div id="aiTestFirst" class="ai-first" aria-labelledby="aiFirstTitle">
+  <div class="ai-first-head"><div><span class="ai-test-chip">ТЕСТОВАЯ СЕССИЯ</span><h3 id="aiFirstTitle">Попробовать на примере</h3><p>Покажем весь путь от пустого журнала до сохранённой истории. Это синтетика, не история твоего игрового аккаунта.</p></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 38 25 61 32 38 39 32 61 26 39 3 32 26 25Z"/><circle cx="32" cy="32" r="23" fill="none"/></svg></div>
+  <div class="ai-first-actions">
+    <details id="aiDemoPS" class="ai-test-method"><summary>PowerShell · без файла</summary><div><p>Команда создаст только заранее заданные вымышленные записи с отметкой <code>demo:true</code>, поместит JSON в буфер. Ничего не скачивает, не читает из игры и не записывает файл.</p><textarea id="aiDemoCode" rows="5" readonly spellcheck="false" aria-label="Команда для демонстрационной истории"></textarea><button id="aiCopyDemo" class="ai-secondary" type="button">Копировать тестовую команду</button><ol class="ai-instructions"><li>Вставь команду в обычный PowerShell и нажми Enter.</li><li>Вернись в Атлас и вставь результат в поле JSON в форме.</li><li>Проверь записи и подтверди тестовый импорт.</li></ol></div></details>
+    <button id="aiDemoHelper" type="button" class="ai-test-method ai-test-helper">Помощник EXE <span>Выбрать «Симуляция первой истории (демо)»</span></button>
+  </div>
+ </div>
+</details></details><div class="ai-input">
+      <div class="ai-switch" role="group" aria-label="Источник истории">
+        <button type="button" id="aiModeFile" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-8 5h4m-4 4h4"/></svg> Файл JSON</button>
+        <button type="button" id="aiModeText" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h14V4h-4M9 2h6v5H9zM9 12h6m-6 4h6"/></svg> Вставить JSON</button>
+      </div>
+      <div id="aiFilePane">
+       <div class="dropGem" aria-hidden="true">
+        <svg viewBox="0 0 94 86" fill="none">
+         <ellipse cx="47" cy="44" rx="44" ry="16" stroke="#efcf8f" transform="rotate(-26 47 44)"/>
+         <circle cx="47" cy="44" r="35" stroke="#ffdc95" stroke-dasharray="1.7 4.4" opacity=".85"/>
+         <path d="M47 12 73 24V61L47 78 21 61V24Z" fill="#293962" stroke="#ffdc9e"/>
+         <path d="M24 26 47 37 70 26 M47 37V74" stroke="#ffe5ab" opacity=".65"/>
+         <path d="M47 18 Q50 39 68 42 Q50 44 47 65 Q44 45 26 42 Q44 39 47 18" fill="#ffe1a7"/>
+         <path d="M47 30 51 42 47 54 43 42Z" fill="#936035"/>
+         <path d="M79 2 81 8 87 10 81 12 79 18 77 12 71 10 77 8ZM13 63 15 68 20 70 15 72 13 77 11 72 6 70 11 68Z" fill="#ffdc92"/>
+        </svg>
+       </div>
+       <div class="dropCopy"><label for="aiFile" class="ai-label" id="aiFileName">Файл истории</label>
+        <small id="aiFileHint"><span>Перетащи сюда или выбери на устройстве. </span>Atlas или UIGF · JSON одного профиля</small>
+       </div>
+       <span class="fileChoice" aria-hidden="true">Выбрать файл</span>
+       <input id="aiFile" type="file" accept=".json,.txt,application/json,text/plain" aria-describedby="aiFileHint">
+      </div>
+      <div id="aiTextPane" hidden><label for="aiText" class="ai-label">Содержимое файла JSON</label><textarea id="aiText" rows="5" autocomplete="off" spellcheck="false" placeholder='{"format":"wish-atlas-export-v1","version":1,"records":[…]}'></textarea><small>Не вставляй URL авторизации, токены, пароли или сетевые журналы.</small></div>
+      <div class="ai-checkbar"><button type="button" id="aiPreviewBtn" class="ai-secondary">Проверить историю <span aria-hidden="true">→</span></button><span id="aiInputState" role="status" aria-live="polite">Записи ещё не изменены</span></div>
+      <p id="aiAlert" class="ai-alert" role="alert" hidden></p>
+    </div>
+    <section id="aiPreview" class="ai-preview" aria-labelledby="aiPreviewTitle" hidden>
+      <div class="ai-heading"><h3 id="aiPreviewTitle" tabindex="-1">Проверь новые молитвы</h3></div>
+      <div id="aiSyntheticPreview" class="ai-synthetic-preview" role="status" hidden><b>Синтетическая история</b><span>Записи сохранятся только как тестовый архив. Это не реальные молитвы.</span></div>
+<div id="checkPortraits" hidden></div><div class="ai-metrics">
+        <div><small>Было в архиве</small><strong id="aiOldCount">0</strong></div>
+        <div class="ai-added"><small>Новых молитв</small><strong id="aiAddedCount">0</strong></div>
+        <div><small>Повторов</small><strong id="aiDuplicateCount">0</strong></div>
+        <div><small>Станет всего</small><strong id="aiTotalCount">0</strong></div>
+      </div>
+      <p class="ai-preview-note" id="aiPeriod"></p><ul id="aiPoolSummary" class="ai-pool-summary" aria-label="Баннеры в импорте"></ul>
+      <p id="aiMergeNote" class="ai-muted">Повторы и молитвы из демо в архив не попадут.</p>
+    </section>
+    
+  </div>
+  <footer class="ai-footer">
+    <div><button id="aiBackup" type="button" class="ai-secondary">Экспорт моего архива</button><small id="aiBackupNote">Скачать локальную копию</small></div>
+    <div class="ai-actions"><button type="button" id="aiCancel" class="ai-secondary">Отмена</button><button id="aiCommit" type="button" class="ai-primary" disabled>Добавить молитвы</button></div>
+  </footer>
+</dialog><dialog id="atlasAccount" aria-labelledby="accountTitle">
+ <div class="aa-header">
+  <span class="aa-orbit" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><ellipse cx="32" cy="32" rx="30" ry="11" transform="rotate(-28 32 32)"/><path d="M32 12 36 27 51 32 36 37 32 52 27 37 12 32 27 27Z" fill="currentColor" stroke="none"/></svg></span>
+  <div><span class="aa-kicker">ТВОЙ АТЛАС</span><h2 id="accountTitle">Аккаунт и архив</h2><p>Здесь история хранится в браузере.</p></div>
+  <button type="button" id="accountClose" class="aa-close" aria-label="Закрыть настройки аккаунта">×</button>
+ </div>
+ <div class="aa-content">
+  <div id="accountStatus" class="aa-status" data-state="local" role="status"><span class="aa-light" aria-hidden="true"></span><div><b id="accountStateTitle">Локальный режим</b><small id="accountStateDetail">История остаётся в этом браузере.</small></div></div>
+  <section id="accountGuest" class="aa-panel">
+   <div class="archiveChoice onDevice"><div class="archiveGlyph"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10Q10 5 2 7v17q7-2 14 2 7-4 14-2V7q-8-2-14 3v16M6 12l6 1.5M6 16l6 1.5"/><path d="m23 10 1.1 4 3.2 1-3.2 1-1.1 4-1-4-3-1 3-1z" fill="currentColor"/></svg></div>
+    <h3>В браузере</h3><p>Молитвы хранятся на этом устройстве. Скачай копию перед очисткой данных браузера.</p>
+    <div id="guestExport"></div>
+   </div>
+   <div class="archiveChoice inCloud"><div class="archiveGlyph"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 24H8a6 6 0 0 1-1-12 9 9 0 0 1 17-1 6.6 6.6 0 0 1 0 13h-2M16 27V13m-5 5 5-5 5 5"/><path d="M26 2v6m-3-3h6"/></svg></div>
+    <h3>В облаке</h3><p>Вход и синхронизация доступны на основном сайте.</p>
+   <button type="button" id="accountGoogle" class="aa-google" disabled><span aria-hidden="true">G</span> Продолжить с Google</button>
+   <p id="accountConfigNote" class="aa-note">Вход пока недоступен.</p>
+   <button type="button" id="accountRecheck" class="aa-secondary" hidden>Повторить проверку входа</button></div>
+  </section>
+  <section id="accountConnected" hidden>
+   <div class="aa-panel">
+    <div class="aa-profile-line"><div><div class="aa-eyebrow">ПОДКЛЮЧЁННЫЙ АККАУНТ</div><h3 id="accountIdentity">Личный архив</h3></div><span class="aa-tag">Отдельный кэш</span></div>
+    <p>Записи этого аккаунта изолированы от гостевого журнала и других входов в браузере. Ничего не отправляется автоматически.</p>
+    <label class="aa-check"><input id="accountIncludeGuest" type="checkbox" disabled><span><b>Предложить перенос гостевого архива</b><small id="accountGuestInfo">Гостевой архив ещё не проверен.</small></span></label>
+    <div id="accountProfileChoice" hidden><label for="accountProfile">Выбери один игровой профиль из облака</label><select id="accountProfile"><option value="">Выбрать профиль…</option></select></div>
+    <button type="button" id="accountPreview" class="aa-primary">Сверить локальную и облачную историю</button>
+    <div id="accountSyncPreview" class="aa-preview" hidden>
+     <div class="aa-preview-head"><b>Предлагаемое объединение</b><small id="accountPreviewProfile"></small></div>
+     <div class="aa-counts">
+      <div><small>На устройстве</small><strong id="accountLocalCount">0</strong></div>
+      <div><small>В облаке</small><strong id="accountCloudCount">0</strong></div>
+      <div><small>Добавить сюда</small><strong id="accountToLocalCount">0</strong></div>
+      <div><small>Отправить в облако</small><strong id="accountToCloudCount">0</strong></div>
+     </div>
+     <p id="accountPreviewNote"></p>
+     <label class="aa-check aa-consent"><input id="accountConsent" type="checkbox"><span><b>Согласен на показанное объединение</b><small>В облако уйдут только проверенные записи молитв этого игрового профиля. Не ключи, не пароли, не игровые журналы.</small></span></label>
+     <div class="aa-row"><button type="button" id="accountCommit" class="aa-primary" disabled>Подтвердить</button><button type="button" id="accountDismissPreview" class="aa-secondary">Отмена</button></div>
+    </div>
+   </div>
+   <div class="aa-panel aa-tools">
+    <details><summary>Резервные копии и удаление</summary><p>Можно скачать свои облачные истории. Удаление из облака отдельно от локальных записей.</p>
+     <div class="aa-row"><button type="button" id="accountCloudExport" class="aa-secondary">Экспорт облачных историй</button></div>
+     <div class="aa-delete"><h4>Удалить облачный архив</h4><p>Удаляет все игровые профили этого аккаунта в облачной базе. Не отключает Google-аккаунт и не меняет гостевой архив.</p><label class="aa-check"><input type="checkbox" id="accountDeleteCache"><span>Также удалить кэш этого аккаунта в браузере</span></label><label for="accountDeleteWord">Для подтверждения введи DELETE</label><input type="text" id="accountDeleteWord" autocomplete="off" spellcheck="false" placeholder="DELETE"><button type="button" id="accountDelete" class="aa-danger" disabled>Удалить облачную историю</button></div>
+    </details>
+   </div>
+  </section>
+  <p id="accountMessage" class="aa-message" role="status" aria-live="polite" hidden></p>
+ </div>
+ <footer class="aa-footer"><button type="button" id="accountLocalExport" class="aa-secondary"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v17m-6-6 6 6 6-6M5 20v7h22v-7"/></svg>Скачать архив</button><button type="button" id="accountLogout" class="aa-secondary" hidden>Выйти из аккаунта</button><button type="button" id="accountDone" class="aa-primary">Готово</button></footer>
+</dialog></html>
